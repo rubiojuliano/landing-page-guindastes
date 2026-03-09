@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pega Peso | Engenharia de Içamento e Locação Pesada - Piracicaba-SP</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#050505',
+                        surface: '#0d0d0d',
+                        accent: '#FF5000', 
+                        muted: '#888888'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to right, #050505 40%, rgba(5,5,5,0.2) 100%);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #FF5000 0%, #D44300 100%);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 80, 0, 0.4);
+        }
+
+        /* Marquee de Empresas Animado */
+        .marquee-container {
+            background: #111;
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+            display: flex;
+        }
+
+        .marquee-content {
+            display: flex;
+            gap: 6rem;
+            flex-shrink: 0;
+            animation: scroll 35s linear infinite;
+            align-items: center;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .equipment-card {
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.5s ease;
+            border-radius: 2rem;
+            overflow: hidden;
+        }
+
+        .equipment-card:hover {
+            border-color: rgba(255, 80, 0, 0.4);
+            transform: translateY(-10px);
+        }
+
+        .step-number {
+            -webkit-text-stroke: 1px rgba(255, 80, 0, 0.4);
+            color: transparent;
+        }
+
+        .img-container {
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .group:hover .img-container img {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGAÇÃO -->
+    <header class="fixed top-0 w-full z-[100] glass-nav h-20 transition-all duration-300" id="main-nav">
+        <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-2xl tracking-tighter leading-none italic uppercase">PEGA<span class="text-accent">PESO</span></span>
+                    <span class="text-[8px] font-bold tracking-[0.4em] text-muted uppercase">Logística de Cargas Pesadas</span>
+                </div>
+            </div>
+            
+            <nav class="hidden lg:flex gap-10 text-[11px] font-bold tracking-[0.2em] uppercase text-gray-400">
+                <a href="#inicio" class="hover:text-accent transition-colors">Início</a>
+                <a href="#frota" class="hover:text-accent transition-colors">Equipamentos</a>
+                <a href="#diferenciais" class="hover:text-accent transition-colors">Diferenciais</a>
+                <a href="#contato" class="hover:text-accent transition-colors">Contato</a>
+            </nav>
+
+            <a href="https://wa.me/5519982154110" class="btn-premium text-white px-8 py-3 rounded-full text-[10px] font-extrabold tracking-widest uppercase">
+                WhatsApp 24h
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a4c4b08d?q=80&w=2070&auto=format&fit=crop" 
+                 class="w-full h-full object-cover" id="hero-img">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full pt-12">
+            <div class="max-w-3xl">
+                <div class="reveal-hero opacity-0 translate-y-8 flex items-center gap-4 mb-8">
+                    <div class="w-12 h-[1px] bg-accent"></div>
+                    <span class="text-accent font-bold tracking-[0.4em] text-[10px] uppercase">Especialistas em Içamento desde 2004</span>
+                </div>
+                <h1 class="reveal-hero opacity-0 translate-y-8 text-5xl md:text-7xl lg:text-[85px] font-extrabold mb-8 leading-[1.05] tracking-tight uppercase italic">
+                    Força bruta com <br><span class="text-accent italic">precisão técnica.</span>
+                </h1>
+                <p class="reveal-hero opacity-0 translate-y-8 text-gray-400 text-lg md:text-xl mb-12 font-light leading-relaxed max-w-xl">
+                    Locação de guindastes, muncks e empilhadeiras em Piracicaba e região. Segurança operacional máxima e suporte 24h para indústrias e projetos complexos.
+                </p>
+                <div class="reveal-hero opacity-0 translate-y-8 flex flex-wrap gap-6">
+                    <a href="#frota" class="btn-premium px-12 py-5 font-bold text-xs tracking-widest uppercase rounded-sm text-center">Conhecer Frota</a>
+                    <a href="https://wa.me/5519982154110" class="border border-white/20 hover:bg-white/5 transition-all px-12 py-5 font-bold text-xs tracking-widest uppercase rounded-sm text-center">Falar com Consultor</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE DE EMPRESAS (ANIMADO) -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter">USP</span>
+            <span class="text-accent text-3xl font-black">★</span>
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter">SEMAE</span>
+            <span class="text-accent text-3xl font-black">★</span>
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter uppercase italic">Raízen</span>
+            <span class="text-accent text-3xl font-black">★</span>
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter">HYUNDAI</span>
+            <span class="text-accent text-3xl font-black">★</span>
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter uppercase italic">Prefeitura</span>
+            <span class="text-accent text-3xl font-black">★</span>
+            <!-- Duplicado para loop -->
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter">USP</span>
+            <span class="text-accent text-3xl font-black">★</span>
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter">SEMAE</span>
+            <span class="text-accent text-3xl font-black">★</span>
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter uppercase italic">Raízen</span>
+            <span class="text-accent text-3xl font-black">★</span>
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter">HYUNDAI</span>
+            <span class="text-accent text-3xl font-black">★</span>
+            <span class="text-3xl font-extrabold opacity-30 tracking-tighter uppercase italic">Prefeitura</span>
+            <span class="text-accent text-3xl font-black">★</span>
+        </div>
+    </div>
+
+    <!-- SEÇÃO FROTA -->
+    <section id="frota" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8 reveal">
+                <div>
+                    <span class="text-accent font-bold text-xs tracking-[0.4em] uppercase mb-4 block">Equipamentos Próprios</span>
+                    <h2 class="text-5xl md:text-7xl font-extrabold tracking-tighter uppercase leading-none italic">Nossa <span class="text-accent">Frota</span></h2>
+                </div>
+                <p class="text-gray-400 max-w-sm font-light leading-relaxed">Máquinas novas e revisadas para garantir zero tempo de inatividade na sua operação em Piracicaba.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <!-- GUINDASTES -->
+                <div class="reveal group equipment-card">
+                    <div class="img-container shadow-2xl">
+                        <img src="https://lh3.googleusercontent.com/d/1GpLLhBADc4U7nIzWbhkiv8GOSyYIWrZ_=w1000" alt="Guindastes Pega Peso">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-8 left-8">
+                            <h3 class="text-3xl font-extrabold uppercase italic tracking-tighter">Guindastes</h3>
+                            <p class="text-accent text-[10px] font-bold tracking-[0.3em] uppercase mt-2">Até 100 Toneladas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMPILHADEIRAS -->
+                <div class="reveal group equipment-card" style="transition-delay: 150ms;">
+                    <div class="img-container shadow-2xl">
+                        <img src="https://lh3.googleusercontent.com/d/1WC6SEQqHDS076H3-cYLSs0vFsd16VmSp=w1000" alt="Empilhadeiras Pega Peso">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-8 left-8">
+                            <h3 class="text-3xl font-extrabold uppercase italic tracking-tighter">Empilhadeiras</h3>
+                            <p class="text-accent text-[10px] font-bold tracking-[0.3em] uppercase mt-2">Logística Industrial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MUNCKS / TM -->
+                <div class="reveal group equipment-card" style="transition-delay: 300ms;">
+                    <div class="img-container shadow-2xl">
+                        <img src="https://lh3.googleusercontent.com/d/1plLlgRW7AsjLGxamfQI3duMxHIuubLT0=w1000" alt="Muncks e TM Pega Peso">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-8 left-8">
+                            <h3 class="text-3xl font-extrabold uppercase italic tracking-tighter">Muncks & TM</h3>
+                            <p class="text-accent text-[10px] font-bold tracking-[0.3em] uppercase mt-2">Agilidade Urbana</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS BENTO GRID -->
+    <section id="diferenciais" class="py-32 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                
+                <div class="reveal md:col-span-2 bg-zinc-900 border border-white/5 p-12 rounded-[2.5rem] flex flex-col justify-end min-h-[400px]">
+                    <span class="text-accent font-bold text-xs tracking-widest uppercase mb-6 block">Disponibilidade</span>
+                    <h3 class="text-4xl font-bold mb-4 italic">Operação 24 Horas Ininterrupta.</h3>
+                    <p class="text-gray-400 font-light leading-relaxed max-w-sm">Suporte total para paradas de manutenção em Piracicaba e projetos de larga escala em qualquer horário.</p>
+                </div>
+
+                <div class="reveal bg-accent p-12 rounded-[2.5rem] flex flex-col justify-center items-center text-center">
+                    <h4 class="text-7xl font-black mb-2 italic">20</h4>
+                    <p class="text-[10px] font-bold tracking-widest uppercase">Anos de Mercado</p>
+                </div>
+
+                <div class="reveal bg-zinc-900 border border-white/5 p-12 rounded-[2.5rem] flex flex-col justify-center items-center text-center group card-hover">
+                    <div class="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h4 class="font-bold uppercase tracking-widest text-[11px]">Segurança NR-11</h4>
+                </div>
+
+                <div class="reveal md:col-span-4 border border-white/5 p-12 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-12 overflow-hidden bg-zinc-900/40">
+                    <div class="flex-1">
+                        <h3 class="text-3xl font-extrabold uppercase italic mb-4">Experiência comprovada em campo</h3>
+                        <p class="text-gray-400 font-light leading-relaxed">Trabalhamos em conjunto com órgãos públicos e multinacionais de Piracicaba e região, seguindo os mais altos padrões técnicos.</p>
+                    </div>
+                    <div class="flex-1 grid grid-cols-2 md:grid-cols-3 gap-6 opacity-40 grayscale">
+                        <span class="font-black text-xl text-center">USP</span>
+                        <span class="font-black text-xl text-center">RAÍZEN</span>
+                        <span class="font-black text-xl text-center">HYUNDAI</span>
+                        <span class="font-black text-xl text-center">SEMAE</span>
+                        <span class="font-black text-xl text-center">USINAS</span>
+                        <span class="font-black text-xl text-center">OBRAS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+            <div class="reveal group text-center md:text-left">
+                <span class="step-number text-7xl font-extrabold block mb-4">01</span>
+                <h4 class="text-lg font-bold mb-3 uppercase tracking-widest italic">Estudo Técnico</h4>
+                <p class="text-muted text-sm font-light">Análise do peso e do raio de içamento para escolha da máquina ideal.</p>
+            </div>
+            <div class="reveal group text-center md:text-left" style="transition-delay: 150ms;">
+                <span class="step-number text-7xl font-extrabold block mb-4">02</span>
+                <h4 class="text-lg font-bold mb-3 uppercase tracking-widest italic">Plano Rigging</h4>
+                <p class="text-muted text-sm font-light">Documentação detalhada para garantir 100% de segurança na operação.</p>
+            </div>
+            <div class="reveal group text-center md:text-left" style="transition-delay: 300ms;">
+                <span class="step-number text-7xl font-extrabold block mb-4">03</span>
+                <h4 class="text-lg font-bold mb-3 uppercase tracking-widest italic">Execução</h4>
+                <p class="text-muted text-sm font-light">Operação conduzida por técnicos experientes com monitoramento constante.</p>
+            </div>
+            <div class="reveal group text-center md:text-left" style="transition-delay: 450ms;">
+                <span class="step-number text-7xl font-extrabold block mb-4">04</span>
+                <h4 class="text-lg font-bold mb-3 uppercase tracking-widest italic">Entrega</h4>
+                <p class="text-muted text-sm font-light">Finalização do serviço com foco no cumprimento do cronograma.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTATO -->
+    <footer id="contato" class="py-32 px-6 border-t border-white/5 bg-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24 items-center">
+            <div class="reveal">
+                <h2 class="text-5xl md:text-8xl font-extrabold tracking-tighter italic mb-12 uppercase leading-none">
+                    O peso que <br><span class="text-accent italic">precisa mover.</span>
+                </h2>
+                
+                <div class="space-y-12">
+                    <a href="https://wa.me/5519982154110" class="flex items-center gap-6 group">
+                        <div class="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-accent transition-all duration-500">
+                            <svg class="w-8 h-8 text-accent group-hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.767 5.767 0 1.267.405 2.436 1.096 3.389l-.72 2.631 2.697-.709c.816.505 1.774.801 2.801.801 3.181 0 5.767-2.586 5.767-5.767 0-3.181-2.586-5.767-5.767-5.767zm3.387 8.192c-.146.411-.741.748-1.02.779-.278.03-.538.156-1.782-.331-1.5-.588-2.455-2.126-2.53-2.226-.075-.1-.611-.812-.611-1.55 0-.738.386-1.102.523-1.253.137-.151.299-.189.399-.189h.286c.092 0 .216-.035.337.255.124.303.424 1.035.461 1.11.037.075.062.163.012.262-.05.099-.075.162-.15.25-.075.088-.158.196-.226.264-.076.076-.156.158-.067.311.089.153.396.654.851 1.059.585.52 1.078.682 1.233.757.155.075.245.062.336-.044.092-.106.393-.456.498-.611.106-.156.212-.131.356-.077.145.054.918.433 1.075.511.157.078.261.117.3.184.04.067.04.391-.106.802z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold tracking-[0.4em] text-muted uppercase italic mb-1">Contato Direto / WhatsApp</p>
+                            <p class="text-3xl font-extrabold tracking-tight underline decoration-accent decoration-2 text-white">(19) 98215-4110</p>
+                        </div>
+                    </a>
+
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center">
+                            <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold tracking-[0.4em] text-muted uppercase italic mb-1">Localização</p>
+                            <p class="text-xl font-bold">Piracicaba-SP - Atendimento Regional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900 border border-white/5 p-12 rounded-[3.5rem] reveal shadow-2xl">
+                <form class="space-y-6">
+                    <input type="text" placeholder="Nome" class="w-full bg-white/5 border border-white/10 px-8 py-6 outline-none focus:border-accent transition-colors font-light rounded-2xl">
+                    <input type="email" placeholder="E-mail" class="w-full bg-white/5 border border-white/10 px-8 py-6 outline-none focus:border-accent transition-colors font-light rounded-2xl">
+                    <textarea placeholder="Como podemos ajudar em Piracicaba?" rows="4" class="w-full bg-white/5 border border-white/10 px-8 py-6 outline-none focus:border-accent transition-colors font-light rounded-2xl"></textarea>
+                    <button class="btn-premium w-full py-7 font-extrabold tracking-[0.5em] text-[10px] uppercase rounded-2xl">Enviar Solicitação</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-24 border-t border-white/5 mt-24 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] tracking-[0.3em] text-muted font-bold uppercase italic">
+            <div class="flex items-center gap-2">
+                <span class="text-white italic">PEGA</span><span class="text-accent italic">PESO</span>
+            </div>
+            <p>© 2026 Pega Peso Guindastes Piracicaba. Todos os direitos reservados.</p>
+            <div class="flex gap-12 items-center">
+                <a href="https://www.instagram.com/pegapesoguindastes/" target="_blank" class="hover:text-accent transition-colors flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.805.249 2.227.412.56.216.96.474 1.38.894.42.42.678.82.894 1.38.163.422.358 1.057.412 2.227.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.249 1.805-.412 2.227-.216.56-.474.96-.894 1.38-.42.42-.82.678-1.38.894-.422.163-1.057.358-2.227.412-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.805-.249-2.227-.412-.56-.216-.96-.474-1.38-.894-.42-.42-.678-.82-.894-1.38-.163-.422-.358-1.057-.412-2.227-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.054-1.17.249-1.805.412-2.227.216-.56.474-.96.894-1.38.42-.42.82-.678 1.38-.894.422-.163 1.057-.358 2.227-.412 1.266-.058 1.646-.07 4.85-.07zM12 0C8.741 0 8.333.014 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.741 0 12s.014 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126 1.384 1.384 2.126.63 2.913.558 1.277.06 1.648.014 4.947 1.28.014 3.667.072 4.947 0 12s.014-3.667.072-4.947c.06-1.277.261-2.148.558-2.913.306-.788.717-1.459 1.384-2.126 1.384-1.384 2.126-.63 2.913-.558 1.277-.06 1.648-.014 4.947-1.28 0-3.259-.014-3.667-.072-4.947-.06-1.277-.261-2.148-.558-2.913-.306-.788-.717-1.459-1.384-2.126-1.384-1.384-2.126-.63-2.913-.558-1.277-.06-1.648-.014-4.947-1.28 12 0 15.259.014 16.538.072 1.277.06 2.148.261 2.913.558.788.306 1.459.717 2.126 1.384 1.384 1.384.63 2.126.558 2.913.06 1.277.014 1.648.132 4.947 0 3.259.014 3.667.072 4.947.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.667 1.078 1.335 1.384 2.126.297.765.499 1.636.558 2.913.06 1.28.072 1.687.072 4.947s-.012 3.667-.072 4.947c-.06 1.277-.261 2.148-.558 2.913-.306.788-.717-1.459-1.384 2.126s-1.335 1.078-2.126 1.384c-.765.297-1.636.499-2.913.558-1.28.06-1.687.072-4.947.072s-3.667-.012-4.947-.072c-1.277-.06-2.148-.261-2.913-.558-.788-.306-1.459-.717-2.126-1.384s-1.078-1.335-1.384-2.126c-.297-.765-.499-1.636-.558-2.913-.06-1.28-.072-1.687-.072-4.947s.012-3.667.072-4.947c.06-1.277.261-2.148.558-2.913.306-.788.717-1.459 1.384-2.126.667-.667 1.078-1.335 1.384-2.126.297-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947z"/></svg>
+                    INSTAGRAM
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener('load', () => {
+            gsap.to(".reveal-hero", { opacity: 1, y: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" });
+            gsap.from("#hero-img", { scale: 1.3, duration: 4.5, ease: "power2.out" });
+        });
+
+        const reveals = gsap.utils.toArray('.reveal');
+        reveals.forEach((el) => {
+            gsap.from(el, {
+                scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" },
+                y: 40, opacity: 0, duration: 1.2, ease: "power3.out"
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            window.scrollY > 80 ? nav.classList.add('h-16') : nav.classList.remove('h-16');
+        });
+    </script>
+</body>
+</html>
